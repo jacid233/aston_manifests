@@ -1,16 +1,16 @@
-LineageOS
+VoltageOS for Aston
 ===========
 
 Getting started
 ---------------
 
-To get started with Android/LineageOS, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
+To get started with AOSP/CLO like, you'll need to get familiar with [Source Control Tools](https://source.android.com/setup/develop).
 
-Initialize your local repository as you usually do for LineageOS :
+Initialize your local repository as you usually do for VoltageOS :
 ```
-repo init -u https://github.com/LineageOS/android.git -b lineage-21.0 --git-lfs
+repo init -u https://github.com/VoltageOS/manifest.git -b 16.2 --git-lfs --depth=1
 ```
-To build for the Oneplus 10T, you will need specific repositories. Use these commands to sync them :
+To build for the Aston, you will need specific repositories. Use these commands to sync them :
 ```
 mkdir .repo/local_manifests && wget https://raw.githubusercontent.com/lineage-ovaltine-dev/android_manifest/master/ovaltine.xml -O .repo/local_manifests/ovaltine.xml
 ```
@@ -24,23 +24,35 @@ repo forall -c 'git lfs pull'
 ```
 
 
-Building for the Oneplus 10T
+Generate the signature
 ------------------
-To build LineageOS for the Oneplus 10T, you will need to use a few commands.
+To build VoltageOS for the Aston, you must need to use a few commands to generate sign keys.
 
-Load your build environnement using this command:
 ```
-. build/envsetup.sh
+croot && git clone https://github.com/VoltageOS/vendor_voltage-priv_keys vendor/voltage-priv/keys
 ```
-Use the `repopick` command to cherry-pick `kalama` specific fixes:
+
 ```
-repopick -t 13-ovaltine
-repopick -p 342864
+cd vendor/voltage-priv/keys
 ```
-You're now ready to start the build:
+
 ```
-lunch lineage_ovaltine-userdebug
-m
+./keys.sh
+```
+
+Building the ROM
+------------------
+
+```
+source build/envsetup.sh
+```
+
+```
+breakfast aston user
+```
+
+```
+mka bacon
 ```
 
 Updating firmware
