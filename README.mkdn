@@ -19,7 +19,7 @@ repo init -u https://github.com/VoltageOS/manifest.git -b 16.2 --git-lfs --depth
 ```
 To build for the Aston, you will need specific repositories. Use these commands to sync them :
 ```
-mkdir .repo/local_manifests && wget https://raw.githubusercontent.com/jacid233/aston_manifest/master/aston.xml -O .repo/local_manifests/aston.xml
+mkdir .repo/local_manifests && wget https://raw.githubusercontent.com/jacid233/aston_manifests/master/aston.xml -O .repo/local_manifests/aston.xml
 ```
 Then to sync up:
 ```
